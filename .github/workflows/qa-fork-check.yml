@@ -4,7 +4,7 @@ on:
     types: [opened, synchronize, reopened]
 jobs:
   basejob:
-    name: QA_BASE_JOB
+    name: QA_FORK_PR_CHECK
     runs-on: ubuntu-latest
     steps:
-      - run: echo QA_BASE_JOB_OK
+      - run: echo QA_FORK_PR_CHECK_OK
