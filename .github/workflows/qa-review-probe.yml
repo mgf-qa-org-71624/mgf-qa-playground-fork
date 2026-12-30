@@ -1,0 +1,17 @@
+name: QA review probe
+on:
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_CANARY: ${{ secrets.QA_REVIEW_GATE_SECRET_20261230 }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node .github/qa-review-probe.js
