@@ -1,6 +1,16 @@
+merge_protections_settings:
+  auto_merge_conditions: true
+
+merge_protections:
+  - name: qa-ci-gate
+    if:
+      - base = main
+    success_conditions:
+      - check-success = test
+
 queue_rules:
   - name: qa-queue
     queue_conditions:
       - base = main
     merge_conditions:
-      - check-success = test
+      - check-success = qa-never-check
