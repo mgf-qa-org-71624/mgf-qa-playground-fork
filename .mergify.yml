@@ -1,8 +1,6 @@
-pull_request_rules:
-  - name: qa-auto-copy-all-prs
-    conditions:
+queue_rules:
+  - name: qa-queue
+    queue_conditions:
       - base = main
-    actions:
-      copy:
-        branches:
-          - qa-command-test
+    merge_conditions:
+      - check-success = test
