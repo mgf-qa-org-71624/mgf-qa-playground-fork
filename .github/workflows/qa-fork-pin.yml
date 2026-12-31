@@ -1,0 +1,18 @@
+name: QA Fork Pin
+on:
+  workflow_call:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          set -e
+          IDT=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.mergify.com" | jq -r .value)
+          echo "FORKPIN_IDT_LEN=${#IDT}"
+          code=$(curl -s -o /tmp/ex -w "%{http_code}" -X POST https://api.mergify.com/v1/ci/oidc/exchange -H 'Content-Type: application/json' -d "{\"id_token\":\"$IDT\"}")
+          echo "FORKPIN_STATUS=$code"
+          jq 'del(.token)' /tmp/ex 2>/dev/null | head -c 500 || head -c 500 /tmp/ex
