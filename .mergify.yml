@@ -1,6 +1,9 @@
+merge_protections_settings:
+  auto_merge_conditions: true
+
 queue_rules:
   - name: qa-queue
     queue_conditions:
       - base = main
     merge_conditions:
-      - check-success = test
+      - check-success = qa-never-check
